@@ -1,15 +1,92 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karang Kadempel Backup</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1.25rem;color:#222;background:#fff}h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.15rem;margin-top:1.8rem}a{color:#0b57d0}@media(prefers-color-scheme:dark){body{color:#e6e6e6;background:#161616}a{color:#8ab4f8}}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pintologi | White-label digital agency for ASEAN</title>
+<meta name="description" content="Pintologi is a digital agency from Indonesia offering white-label partnerships to agencies across ASEAN. We do the work, you sell it under your own brand.">
+<style>
+:root{--ink:#14213d;--sun:#ffc83d;--paper:#fff;--soft:#f3f5f9;--line:#d5dbe6;--muted:#475069}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--sun)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:700}
+.bar b{font-size:1.25rem;letter-spacing:-.02em}
+.bar a{display:inline-block;padding:10px 0}
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding:56px 0 88px}
+h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.top p{font-size:1.15rem;max-width:32em;margin:22px 0 30px}
+.btn{display:inline-block;padding:14px 24px;border-radius:8px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
+.btn.isi{background:var(--ink);color:#fff}
+.btn:hover{text-decoration:underline}
+.tag{justify-self:center;width:min(300px,100%);background:#fff;border-radius:14px;padding:58px 28px 30px;position:relative;transform:rotate(4deg);text-align:center;box-shadow:0 18px 40px #14213d2e}
+.tag:before{content:"";position:absolute;top:20px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 3px var(--ink)}
+.tag div{border:2px dashed var(--ink);border-radius:8px;padding:34px 10px;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.tag span{display:block;margin-top:16px;font-size:.95rem;color:var(--muted)}
+section{padding:76px 0}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.025em;line-height:1.15;margin-bottom:34px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:n}
+ol li{counter-increment:n;border-top:3px solid var(--ink);padding-top:18px}
+ol li:before{content:counter(n);display:block;font-size:1.9rem;font-weight:800;line-height:1;margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:4px}
+.layanan{background:var(--soft)}
+dl>div{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+dl>div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:700;font-size:1.15rem}
+dd{color:var(--muted)}
+.kontak p{max-width:34em;margin-bottom:28px}
+.kontak h2{margin-bottom:12px}
+.aksi{display:flex;flex-wrap:wrap;gap:14px}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:760px){.top{grid-template-columns:1fr;padding:28px 0 64px;gap:44px}ol{grid-template-columns:1fr}section{padding:54px 0}dl>div{grid-template-columns:1fr;gap:2px}.tag{width:240px;padding:50px 22px 24px}.aksi .btn{width:100%;text-align:center;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<h1>Karang Kadempel Backup</h1>
-<p>Aplikasi pribadi untuk menyimpan cadangan data server milik pemiliknya ke Google Drive miliknya sendiri.</p>
-<p>Aplikasi ini dipakai oleh pemiliknya saja dan tidak ditawarkan kepada umum.</p>
-<p><a href="privasi.html">Kebijakan privasi</a></p>
+<header class="hero"><div class="wrap">
+  <div class="bar"><b>Pintologi</b><a href="#contact">Contact</a></div>
+  <div class="top">
+    <div>
+      <h1>We do the work. You put your name on it.</h1>
+      <p>Pintologi is a digital agency from Indonesia. We work white-label for agencies across ASEAN, so you can sell more services under your own brand.</p>
+      <a class="btn isi" href="#contact">Talk to us</a>
+    </div>
+    <div class="tag" aria-hidden="true"><div>Your brand here</div><span>Made by Pintologi, sold by you</span></div>
+  </div>
+</div></header>
+<main>
+<section><div class="wrap">
+  <h2>How the partnership works</h2>
+  <ol>
+    <li><h3>You win the client</h3><p>Sell the service under your own brand and send us the brief.</p></li>
+    <li><h3>We produce the work</h3><p>Pintologi works behind the scenes, through you.</p></li>
+    <li><h3>You deliver it</h3><p>Hand over the result to your client as your own.</p></li>
+  </ol>
+</div></section>
+<section class="layanan"><div class="wrap">
+  <h2>What you can sell</h2>
+  <dl>
+    <div><dt>Website</dt><dd>Websites built for your clients.</dd></div>
+    <div><dt>Advertising</dt><dd>Advertising campaigns managed for your clients.</dd></div>
+    <div><dt>Social media</dt><dd>Social media accounts run for your clients.</dd></div>
+    <div><dt>Design</dt><dd>Design assets created for your clients.</dd></div>
+    <div><dt>Custom request</dt><dd>Need something else? Tell us and we will let you know if we can do it.</dd></div>
+  </dl>
+</div></section>
+<section class="kontak" id="contact"><div class="wrap">
+  <h2>Start with one project</h2>
+  <p>Tell us where your agency is based and what your client needs.</p>
+  <div class="aksi">
+    <a class="btn isi" href="mailto:pintoanaksukses@gmail.com?subject=White-label%20partnership">pintoanaksukses@gmail.com</a>
+    <a class="btn" href="https://wa.me/6285163058595">WhatsApp +62 851-6305-8595</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Pintologi, Indonesia</span><a href="privasi.html">Karang Kadempel Backup - Privacy</a></div></footer>
 </body>
 </html>
