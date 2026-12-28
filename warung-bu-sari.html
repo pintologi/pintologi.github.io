@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Bu Sari, proyek contoh Pintologi</title>
+<meta name="description" content="Proyek contoh oleh Pintologi: halaman menu dan pesanan untuk warung makan fiktif.">
+<meta name="robots" content="noindex">
+<style>
+:root{--dinding:#0b5a52;--dinding2:#084a43;--kain:#fff;--merah:#c8201c;--kuning:#ffd23f;--biru:#17408b;--tinta:#1d2a28;--garis:#d5dedc}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--dinding)}
+.contoh{background:var(--tinta);color:#fff;text-align:center;padding:8px 16px;font-size:14px}
+.contoh a{color:#fff;font-weight:700}.isi{max-width:960px;margin:0 auto;padding:0 16px}
+h1,h2,.harga,.nama,.total{font-family:"Arial Black","Roboto","Segoe UI",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+.spanduk{background:var(--kain);margin:22px 0 0;padding:26px 20px 40px;text-align:center;position:relative;border-top:12px solid var(--merah);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,radial-gradient(circle at 50% 0,#000 13px,#0000 13.5px) bottom/28px 13px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,radial-gradient(circle at 50% 0,#000 13px,#0000 13.5px) bottom/28px 13px repeat-x}
+.spanduk p.jenis{color:var(--biru);font-weight:700;font-size:18px}
+h1{color:var(--merah);font-size:clamp(46px,16vw,104px);line-height:.98;margin:4px 0 14px;text-shadow:.035em .035em 0 var(--kuning)}
+.jam{font-weight:700}.jam span{display:inline-block}
+.status{display:block;margin-top:4px;font-weight:700;color:var(--biru)}
+main{display:grid;gap:18px;padding:22px 0 30px}
+h2{color:#fff;font-size:26px;line-height:1.15}
+.menu{list-style:none;padding:0;display:grid;gap:12px;margin-top:12px}
+main>*{min-width:0}.menu li{background:var(--kain);border-radius:6px;padding:14px;display:grid;grid-template-columns:76px 1fr;gap:4px 14px;align-items:center}
+.menu svg{width:76px;height:76px;grid-row:span 2}
+.nama{font-size:20px;line-height:1.15;color:var(--biru)}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.harga{font-size:20px;color:var(--merah);white-space:nowrap}
+.atur{display:flex;align-items:center;gap:4px}
+.atur button{width:44px;height:44px;border:2px solid var(--dinding);background:#fff;color:var(--dinding);font-size:22px;font-weight:700;line-height:1;border-radius:6px;cursor:pointer}
+.atur button:hover{background:#e6f0ee}
+.atur output{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.pesanan{background:var(--kain);border-radius:6px;padding:20px;align-self:start}
+.pesanan h2{color:var(--tinta);font-size:22px}
+.pesan{background:#eef4f3;border-radius:6px;padding:12px 14px;margin:12px 0;white-space:pre-line;min-height:76px}
+.total{display:flex;justify-content:space-between;font-size:22px;color:var(--merah);margin-bottom:14px}
+.salin{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--dinding);color:#fff;font-family:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.salin:hover{background:var(--dinding2)}.salin:disabled{background:#5b6b68;cursor:not-allowed}
+.kecil{font-size:15px;margin-top:10px;color:#42524f}
+button:focus-visible{outline:3px solid var(--kuning);outline-offset:2px;box-shadow:0 0 0 2px var(--tinta)}
+footer{background:var(--dinding2);color:#fff;padding:22px 0}
+footer p+p{margin-top:6px}
+@media(max-width:374px){.menu li{grid-template-columns:52px minmax(0,1fr);padding:12px 10px;gap:4px 10px}.menu svg{width:52px;height:52px}.harga,.nama{font-size:18px}.atur{gap:0}}
+@media(min-width:760px){main{grid-template-columns:1.25fr .9fr;gap:24px;padding:30px 0 44px}.pesanan{position:sticky;top:20px;margin-top:42px}.spanduk{padding-top:34px;padding-bottom:50px}.menu svg{width:92px;height:92px}.menu li{grid-template-columns:92px 1fr;padding:16px 18px}h2{font-size:28px}}
+</style>
+</head>
+<body>
+<p class="contoh">Proyek contoh oleh <a href="https://pintologi.github.io/">Pintologi</a>. Warung ini fiktif.</p>
+<div class="isi">
+<header class="spanduk">
+ <p class="jenis">Warung makan rumahan</p>
+ <h1>Warung Bu&nbsp;Sari</h1>
+ <p class="jam"><span>Senin sampai Sabtu,</span> <span>07.00 sampai 15.00</span></p>
+ <span class="status" id="status"></span>
+</header>
+<main>
+<section aria-labelledby="jm">
+ <h2 id="jm">Mau makan apa hari ini?</h2>
+ <ul class="menu">
+  <li data-nama="Soto ayam" data-harga="15000">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="88" rx="34" ry="5" fill="#d5dedc"/><path d="M8 46h84c0 24-16 40-42 40S8 70 8 46z" fill="#17408b"/><path d="M20 64q30 14 60 0" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="50" cy="46" rx="42" ry="14" fill="#fff"/><ellipse cx="50" cy="46" rx="36" ry="10.500" fill="#f2b526"/><path d="M28 45q8-7 15 0t14 1" fill="none" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/><ellipse cx="66" cy="45" rx="9" ry="5.500" fill="#fff"/><ellipse cx="66" cy="45" rx="4.500" ry="3" fill="#ef8a17"/><path d="M42 51l6-4M50 53l7-3M34 50l3-4" stroke="#2f7d32" stroke-width="3" stroke-linecap="round"/><path d="M36 26q-6-7 0-13M52 25q-6-7 0-13M68 26q-6-7 0-13" fill="none" stroke="#b5c4c1" stroke-width="3" stroke-linecap="round"/></svg>
+   <span class="nama">Soto ayam</span><div class="baris"><span class="harga">Rp15.000</span></div></li>
+  <li data-nama="Nasi pecel" data-harga="12000">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="84" rx="42" ry="6" fill="#d5dedc"/><ellipse cx="50" cy="60" rx="46" ry="25" fill="#c8201c"/><ellipse cx="50" cy="57" rx="42" ry="21" fill="#fff"/><path d="M12 56q14-20 40-19t36 17q-14 22-40 21T12 56z" fill="#3a8a3d"/><path d="M14 56q36-6 72-2" stroke="#256b29" stroke-width="2" fill="none"/><path d="M22 53q2-23 20-23t20 23q-20 8-40 0z" fill="#fbfbf6" stroke="#dfe3da" stroke-width="1.500"/><path d="M54 58q6-13 17-11t12 12q-14 10-29-1z" fill="#7cb342"/><path d="M52 56q12-9 26-1 3 8-7 10-14 3-19-9z" fill="#a5561c"/><circle cx="62" cy="58" r="1.800" fill="#e9b872"/><circle cx="70" cy="60" r="1.800" fill="#e9b872"/><path d="M28 63l14 4" stroke="#e59a2f" stroke-width="7" stroke-linecap="round"/></svg>
+   <span class="nama">Nasi pecel</span><div class="baris"><span class="harga">Rp12.000</span></div></li>
+  <li data-nama="Es jeruk" data-harga="5000">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="92" rx="24" ry="4" fill="#d5dedc"/><path d="M60 6l-8 40" stroke="#c8201c" stroke-width="5" stroke-linecap="round"/><path d="M25 22h50l-6 68H31z" fill="#e6f0f5"/><path d="M27 36h46l-4.500 51h-37z" fill="#ff9d1c"/><rect x="33" y="40" width="14" height="14" rx="2.500" fill="#ffd08a" transform="rotate(-12 40 47)"/><rect x="51" y="45" width="14" height="14" rx="2.500" fill="#ffd08a" transform="rotate(14 58 52)"/><path d="M34 62l2 20" stroke="#ffc266" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="25" r="15" fill="#f57c00"/><circle cx="74" cy="25" r="11.500" fill="#ffc34d"/><path d="M74 14v22M63 25h22M66 17l16 16M82 17L66 33" stroke="#f57c00" stroke-width="1.600"/></svg>
+   <span class="nama">Es jeruk</span><div class="baris"><span class="harga">Rp5.000</span></div></li>
+ </ul>
+</section>
+<section class="pesanan" aria-labelledby="jp">
+ <h2 id="jp">Pesanan Anda</h2>
+ <p class="pesan" id="pesan" aria-live="polite">Ketuk tanda + pada menu untuk mulai memesan.</p>
+ <p class="total"><span>Total</span><span id="total">Rp0</span></p>
+ <button class="salin" id="salin" type="button" disabled>Salin pesanan</button>
+ <p class="kecil" id="ket">Di situs sungguhan, tombol ini membuka WhatsApp warung dengan pesanan yang sudah tertulis.</p>
+</section>
+</main>
+</div>
+<footer><div class="isi">
+ <p><strong>Alamat:</strong> Jalan Contoh 10 (fiktif)</p>
+ <p>Proyek contoh oleh Pintologi. Warung ini fiktif, dan pesanan di halaman ini tidak dikirim ke mana pun.</p>
+</div></footer>
+<script>
+(function(){
+ var rp=function(n){return'Rp'+String(n).replace(/\B(?=(\d{3})+$)/g,'.')},el=function(i){return document.getElementById(i)},kosong=el('pesan').textContent,isi=[];
+ document.querySelectorAll('.menu li').forEach(function(li){
+  var m={nama:li.dataset.nama,harga:+li.dataset.harga,n:0},a=document.createElement('div'),o=document.createElement('output');
+  a.className='atur';o.textContent='0';
+  [['\u2212',-1,'Kurangi '],['+',1,'Tambah ']].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t[0];b.setAttribute('aria-label',t[2]+m.nama);
+   b.onclick=function(){m.n=Math.min(50,Math.max(0,m.n+t[1]));o.textContent=m.n;segar()};a.appendChild(b)});
+  a.insertBefore(o,a.lastChild);li.querySelector('.baris').appendChild(a);isi.push(m)});
+ function teks(){var p=isi.filter(function(m){return m.n});if(!p.length)return'';
+  return'Halo Bu Sari, saya mau pesan:\n'+p.map(function(m){return m.n+' '+m.nama.toLowerCase()}).join('\n')+'\nTotal '+rp(jumlah())}
+ function jumlah(){return isi.reduce(function(s,m){return s+m.n*m.harga},0)}
+ function segar(){var t=teks();el('pesan').textContent=t||kosong;el('total').textContent=rp(jumlah());el('salin').disabled=!t;el('salin').textContent='Salin pesanan'}
+ el('salin').onclick=function(){var b=this,ok=function(){b.textContent='Pesanan tersalin'},gagal=function(){var r=document.createRange();r.selectNodeContents(el('pesan'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Tahan teks di atas untuk menyalin'};
+  if(navigator.clipboard)navigator.clipboard.writeText(teks()).then(ok,gagal);else gagal()};
+ try{var d=new Date(Date.now()+7*36e5),h=d.getUTCDay(),j=d.getUTCHours();el('status').textContent=h&&j>=7&&j<15?'Sekarang buka':'Sekarang tutup'}catch(e){}
+})();
+</script>
+</body>
+</html>
